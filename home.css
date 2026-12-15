@@ -697,3 +697,39 @@ html[lang="ur"] .active-pill, html[lang="ar"] .active-pill { margin-left: 0; mar
 .about-card h3 { margin: 18px 0 10px; font-size: 18px; }
 .about-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .about-card { min-height: 0; } }
+
+/* Subscription pricing — homepage only */
+.pricing-section { scroll-margin-top: 100px; }
+.pricing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 850px; margin-inline: auto; }
+.pricing-card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(22px, 3vw, 34px); border: 1px solid var(--border); border-radius: 24px; background: linear-gradient(145deg, rgba(56,189,248,.055), rgba(255,255,255,.018)); }
+.pricing-premium { border-color: var(--border-strong); background: linear-gradient(145deg, rgba(56,189,248,.12), rgba(255,255,255,.018)); }
+.pricing-card h3 { font-size: 22px; margin: 0 0 16px; }
+.plan-price { font-size: clamp(24px, 3.4vw, 34px); font-weight: 850; margin: 0 0 8px; line-height: 1.3; }
+.plan-yearly { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+.plan-savings { color: var(--green); font-size: 14px; font-weight: 700; margin: 0 0 12px; }
+.plan-description, .pricing-note { color: var(--muted); line-height: 1.65; }
+.plan-description { margin: 8px 0 24px; }
+.pricing-card a { margin-top: auto; text-align: center; max-width: 100%; }
+.pricing-note { max-width: 850px; margin: 18px auto 0; font-size: 13px; }
+@media (min-width: 981px) { .nav-links { gap: clamp(10px, 1.5vw, 22px); flex-wrap: wrap; } }
+@media (max-width: 680px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+.plan-features { list-style: none; padding: 0; margin: 0 0 24px; width: 100%; }
+.plan-features li { position: relative; padding-inline-start: 24px; margin: 0 0 11px; line-height: 1.45; }
+.plan-features li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--green); font-weight: 850; }
+.pricing-renewal { margin-top: 6px; }
+
+/* Keep all four header controls in the same row on desktop. */
+@media (min-width: 981px) {
+  .topbar { grid-template-columns: max-content minmax(0, 1fr) max-content max-content; gap: 16px; }
+  .topbar .nav-links { min-width: 0; }
+  .topbar .nav-cta { white-space: nowrap; text-align: center; }
+}
+@media (max-width: 680px) {
+  .topbar { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* Premium accent matches the orange membership design in the app. */
+.pricing-premium { border-color: rgba(245, 158, 11, .55); background: linear-gradient(145deg, rgba(245,158,11,.095), rgba(255,255,255,.018)); }
+.pricing-premium h3, .pricing-premium .plan-features li::before { color: #fbbf24; }
+.pricing-premium .primary-btn { color: #101827; background: linear-gradient(135deg, #fbbf24, #f59e0b); border-color: #f59e0b; box-shadow: 0 12px 30px rgba(245,158,11,.18); }
